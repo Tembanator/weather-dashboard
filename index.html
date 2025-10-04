@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="heading">Weather Dashboard</h1>
+      <p class="sub-heading">Get the latest weather updates for any city.</p>
+
+      <form id="weather-form">
+        <div class="form-group">
+          <!-- <label for="city-input">City Name:</label> -->
+          <input
+            type="text"
+            id="city-input"
+            placeholder="e.g., London, Tokyo"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <!-- <label for="unit-select">Units:</label> -->
+          <select id="unit-select">
+            <option value="metric">Celsius</option>
+            <option value="imperial">Fahrenheit</option>
+          </select>
+        </div>
+
+        <button type="submit" id="get-weather-btn">Get Weather</button>
+      </form>
+
+      <div id="weather-card" class="hidden">
+        <div id="loading-overlay">
+          <div class="spinner"></div>
+        </div>
+        <div class="main-weather">
+          <h2 id="location-display">London</h2>
+          <div class="weather-main">
+            <p id="temperature">22</p>
+            <div class="weather-info">
+              <img
+                id="weather-icon"
+                src="weather-icon.svg"
+                alt="Weather Icon"
+              />
+              <p id="description">description</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="details">
+          <p>
+            <span class="value" id="actual-temp"></span
+            ><span class="label">Feels Like</span>
+          </p>
+          <p>
+            <span class="value" id="humidity"></span
+            ><span class="label">Humidity</span>
+          </p>
+          <p>
+            <span class="value" id="wind-speed"></span
+            ><span class="label">Wind Speed</span>
+          </p>
+          <p>
+            <span class="value" id="pressure"></span
+            ><span class="label">Pressure</span>
+          </p>
+        </div>
+      </div>
+
+      <p id="message" class="hidden">error</p>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

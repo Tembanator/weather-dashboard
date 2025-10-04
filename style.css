@@ -1,0 +1,232 @@
+html {
+    font-size: 62.5%;
+}
+:root {
+    --primary-color: #1E2332;
+    --secondary-color: #252B3D;
+    --font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    --font-size-base: 1.6rem;
+    --line-height-base: 1.5;
+    --border-radius: 1rem;
+    --box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    --color-background: #12171D;
+    --color-text-blue: #33ADE4;
+    --color-text-bright: #E2E8F0;
+    --color-text-gray: #94A3B8;
+}
+body {
+    background-color: var(--color-background);
+    min-height: 100vh;
+    font-family: var(--font-family);
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    color: var(--color-text-bright);
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.container {
+max-width: 1200px;
+margin: 0 auto;
+border: 1px solid var(--color-border);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+padding: 2em;
+}
+.container .heading {
+    margin: 0;
+    padding: 0;
+    font-size: 5.2rem;
+    background: linear-gradient(to right, #3E81F6, #885EF6); /* Define your gradient */
+  -webkit-background-clip: text; /* Clip the background to the text (for WebKit browsers) */
+  background-clip: text; /* Clip the background to the text (standard) */
+  -webkit-text-fill-color: transparent; /* Make the text transparent (for WebKit browsers) */
+  color: transparent; /* Make the text transparent (standard) */
+}
+.sub-heading {
+    font-size: 2.2rem;
+    color: var(--color-text-gray);
+}
+#weather-form {
+    gap: 1rem;
+    width: 100%;
+    background-color: var(--primary-color);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    display: flex;
+    justify-content: space-between;
+    
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+input, select, button {
+    font-size: 1.6rem;
+    padding: 1em 2em;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--secondary-color);
+    color: var(--color-text-bright);
+}
+
+button {
+    background: linear-gradient(to right, #3E81F6, #885EF6);
+    font-weight: 600;
+    cursor: pointer;
+}
+button:hover {
+    opacity: 0.9;
+}
+input:focus, select:focus, button:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(62, 129, 246, 0.5);
+}
+@media screen and (max-width: 700px) {
+    #weather-form {
+        flex-direction: column;
+        justify-content: center;
+        gap: 1rem;
+    }
+    /* input, select, button {
+        width: 100%;
+    } */
+}
+#weather-card {
+    position: relative;
+    margin-top: 2rem;
+    background-color: var(--primary-color);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    width: 100%;
+}
+/* 1. Overlay Styling */
+#loading-overlay {
+  /* Positioning and Size */
+  position: absolute; /* Ensures it covers the whole viewport */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* Appearance */
+  background-color: rgba(0, 0, 0, 0.97); /* Semi-transparent dark background */
+  z-index: 9999; /* Ensures it's on top of everything */
+  
+  /* Centering the spinner */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 2. Spinner Styling (The actual loading graphic) */
+.spinner {
+  width: 50px;
+  height: 50px;
+  
+  /* Creates the circle shape */
+  border-radius: 50%;
+  
+  /* Creates the moving border effect */
+  border: 5px solid #f3f3f3; /* Light grey base border */
+  border-top: 5px solid #3498db; /* Blue colored part (the visible segment) */
+  
+  /* Applying the rotation animation */
+  animation: spin 1s linear infinite; /* Name, duration, timing function, repetition */
+}
+
+/* 3. Keyframes for the Animation */
+@keyframes spin {
+  0% { transform: rotate(0deg); } /* Start at 0 degrees */
+  100% { transform: rotate(360deg); } /* End at 360 degrees (a full circle) */
+}
+
+/* Optional: To hide it when loading is complete, you'd typically use a class */
+/*
+.hidden {
+  display: none;
+} 
+*/
+.hidden {
+    display: none;
+}
+.main-weather {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+#location-display {
+    font-size: 3.4rem;
+    font-weight: 600;
+}
+.weather-main {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+#temperature {
+    font-size: 5.2rem;
+    font-weight: 700;
+    margin: 0;
+}
+.weather-info {
+    display: flex;
+    align-items: center;
+    gap: 1em;
+}
+img {
+    width: 50px;
+    height: 50px;
+    color: #E2E8F0;
+}
+.weather-info #description {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: lighter;
+}
+.details {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.details p {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-size: 1.6rem;
+    flex: 1;
+    /* width: 7em;
+    height: 7em; */
+    padding: 2em;
+    background-color: var(--secondary-color);
+    border-radius: var(--border-radius);
+}
+.details p .value {
+    font-size: 3.4rem;
+    font-weight: 600;
+    color: var(--color-text-blue);
+    white-space: nowrap;
+}
+.details p .label {
+    display: block;
+    font-size: 1.8rem;
+    color: var(--color-text-gray);  
+}
+#message {
+    margin-top: 2rem;
+    font-size: 2rem;
+    color: #FF6B6B; /* Error message color */
+}
